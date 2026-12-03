@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ana Hill Artist Portal</title>
+<meta name="description" content="Artist portal for Ana Hill Music Group, Copyright Kids Group and Dead School Girls Recordings.">
+<meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E11" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="assets/ana-hill-music-group-mark.svg">
+<link rel="apple-touch-icon" href="assets/app-icon-1024.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <div class="wrap">
+    <div class="brand">
+      <a href="#" class="logo" aria-label="Ana Hill Music Group home">
+        <img class="on-light" src="assets/ana-hill-music-group-horizontal.svg" alt="Ana Hill Music Group">
+        <img class="on-dark" src="assets/ana-hill-music-group-horizontal-white.svg" alt="">
+      </a>
+      <span class="who" id="who"></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="loading">Loading…</p>
+</main>
+<footer class="foot wrap">Ana Hill Music Group · Copyright Kids Group · Dead School Girls Recordings</footer>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

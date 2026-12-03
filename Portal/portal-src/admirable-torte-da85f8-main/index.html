@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Hill Distribution — AHD-0.0.21</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wp" d="M0,60 C150,100 350,20 600,60 C850,100 1050,20 1200,60 C1350,100 1550,20 1800,60 C2050,100 2250,20 2400,60 L2400,120 L0,120 Z"/></defs></svg>
+<div class="water" aria-hidden="true"><div class="wv w3"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><use href="#wp"/></svg></div><div class="wv w2"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><use href="#wp"/></svg></div><div class="wv w1"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><use href="#wp"/></svg></div></div>
+<div class="wrap" id="app"></div>
+<div id="set" class="set glass" hidden></div>
+<audio id="au"></audio>
+<div id="np" class="np glass" hidden>
+  <img id="npc" class="npc" alt="">
+  <div class="npi"><b id="npt"></b><div class="mut" id="npa"></div></div>
+  <div class="npctl">
+    <button data-p="prev" aria-label="Previous track">‹</button>
+    <button id="npp" data-p="toggle" aria-label="Play or pause">▶︎</button>
+    <button data-p="next" aria-label="Next track">›</button>
+  </div>
+  <button data-p="close" class="g" aria-label="Close player">✕</button>
+  <div class="npseek"><input type="range" id="nps" min="0" max="1000" value="0" aria-label="Seek"><span class="mut" id="npm">0:00 / 0:00</span></div>
+</div>
+<script type="module" src="app.js"></script>
+<div class="ver">AHD-0.0.21</div>
+</body>
+</html>

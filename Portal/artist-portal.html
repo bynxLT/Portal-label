@@ -1,0 +1,486 @@
+<title>Ana Hill Artist Portal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow app column; sticky header with tabs; balance is the single bold block. */
+:root{
+  --bg:#F6F6F4; --surface:#FFFFFF; --ink:#131316; --muted:#62616B; --line:#E2E1E6;
+  --accent:#2A44D4; --accent-ink:#FFFFFF; --accent-soft:#E8EBFC;
+  --hero-bg:#131316; --hero-ink:#F6F6F4; --hero-muted:#A9A8B3;
+  --good:#1D7F4E; --good-soft:#E3F3EA; --warn:#9A6408; --warn-soft:#FBF0DB; --bad:#B42318; --bad-soft:#FBE6E3;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E0E11; --surface:#17171C; --ink:#F1F1F3; --muted:#9C9BA7; --line:#2A2A32;
+  --accent:#8496FF; --accent-ink:#0E0E11; --accent-soft:#1E2340;
+  --hero-bg:#1E2340; --hero-ink:#F1F1F3; --hero-muted:#A9B0D6;
+  --good:#4CC38A; --good-soft:#15291F; --warn:#E3A948; --warn-soft:#2E2414; --bad:#F07167; --bad-soft:#331816;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E0E11; --surface:#17171C; --ink:#F1F1F3; --muted:#9C9BA7; --line:#2A2A32;
+  --accent:#8496FF; --accent-ink:#0E0E11; --accent-soft:#1E2340;
+  --hero-bg:#1E2340; --hero-ink:#F1F1F3; --hero-muted:#A9B0D6;
+  --good:#4CC38A; --good-soft:#15291F; --warn:#E3A948; --warn-soft:#2E2414; --bad:#F07167; --bad-soft:#331816;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px 10px}
+.mark{min-width:0}
+.mark h1{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.01em;margin:0;line-height:1.2;text-wrap:balance}
+.mark p{margin:2px 0 0;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.who{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.who img{width:30px;height:30px;border-radius:50%}
+.mode{font:600 .78rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+nav.tabs a{font-weight:600;font-size:.88rem;color:var(--muted);text-decoration:none;padding:10px 12px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+main{padding-block:22px 64px}
+section.view{display:grid;gap:18px}
+h2{font-family:var(--f-display);font-weight:500;font-size:1.15rem;margin:0;text-wrap:balance}
+h3{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:700}
+.muted{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stack{display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+/* Balance hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:14px;padding:24px 22px;display:grid;gap:14px}
+.hero .lbl{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-muted);font-weight:700}
+.hero .amt{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hero .sub{color:var(--hero-muted);font-size:.88rem;display:flex;gap:6px 16px;flex-wrap:wrap}
+.hero .sub b{color:var(--hero-ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Forms */
+form{display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+label.f{display:grid;gap:5px;font-weight:600;font-size:.84rem;min-width:0}
+label.f small{font-weight:500;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.mode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem}
+.check input{width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.btn{font:700 .9rem var(--f-body);border:0;border-radius:8px;padding:11px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.light{background:var(--hero-ink);color:var(--hero-bg)}
+.btn.sm{padding:7px 12px;font-size:.8rem}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:.82rem;color:var(--muted)}
+
+/* Lists */
+.list{display:grid}
+.item{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.item:first-child{border-top:0;padding-top:0}
+.item:last-child{padding-bottom:0}
+.ref{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.02em}
+.ttl{font-weight:700;overflow-wrap:anywhere}
+.money{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.money.pos{color:var(--good)} .money.neg{color:var(--ink)}
+.led{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.led .meta{grid-column:1;font-size:.8rem;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.pill.review{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.approved{background:var(--good-soft);color:var(--good);border-color:transparent}
+.pill.declined{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.pill.released{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.labelnote{font-size:.86rem;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:4px}
+a.lnk{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.empty{text-align:left;color:var(--muted);padding:6px 0}
+.banner{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+/* Desk */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:2px}
+.stat b{font-family:var(--f-display);font-weight:500;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--muted);font-weight:600}
+.artists{display:grid;gap:8px}
+.acard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer}
+.acard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.acard img{width:36px;height:36px;border-radius:50%}
+.acard .nm{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.acard .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.revrow{display:grid;grid-template-columns:150px 1fr auto;gap:8px;margin-top:6px}
+@media (max-width:560px){.revrow{grid-template-columns:1fr}}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font:600 .76rem var(--f-body);padding:2px 0;text-decoration:underline}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.88rem;max-width:calc(100% - 32px);z-index:20}
+#toast.err{background:var(--bad);color:#fff}
+.gate{padding-block:60px}
+@media (prefers-reduced-motion:no-preference){.hero,.panel{animation:rise .35s ease-out both}@keyframes rise{from{transform:translateY(4px)}to{transform:none}}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">
+        <h1>Ana Hill Music Group</h1>
+        <p>Copyright Kids Group · Dead School Girls Recordings</p>
+      </div>
+      <div class="who">
+        <button class="mode" id="mode-btn" hidden></button>
+        <img id="me-avatar" alt="" hidden>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="gate" class="gate" >
+    <h2>Opening the artist portal…</h2>
+    <p class="muted" id="gate-msg">Connecting to the label's records.</p>
+  </div>
+
+  <!-- ARTIST: Balance -->
+  <section class="view" id="v-balance" hidden>
+    <div id="onboard" class="banner" hidden>
+      <span><b>Welcome.</b> Add your artist name so the label knows whose music this is.</span>
+      <a class="btn sm" href="#profile">Set up profile</a>
+    </div>
+    <div class="hero">
+      <div class="lbl">Available to withdraw</div>
+      <div class="amt" id="bal-amt">$0.00</div>
+      <div class="sub" id="bal-sub"></div>
+      <div class="row"><button class="btn light" id="pay-open">Request payout</button></div>
+    </div>
+    <form class="panel" id="pay-form" hidden novalidate>
+      <h3>Request a payout</h3>
+      <div class="grid2">
+        <label class="f">Amount (USD)<input id="pay-amount" type="number" min="25" step="0.01" inputmode="decimal" required></label>
+        <label class="f">Send to<input id="pay-to" type="text" readonly placeholder="Set a payout method in Profile"></label>
+      </div>
+      <label class="f">Note for the label <small>Optional</small><input id="pay-note" type="text" maxlength="200"></label>
+      <p class="note">Minimum payout is $25. The label reviews requests and usually pays within 7 business days.</p>
+      <div class="row"><button class="btn" type="submit">Send request</button><button class="btn ghost" type="button" id="pay-cancel">Cancel</button></div>
+    </form>
+    <div class="panel stack" id="pay-pending-wrap" hidden>
+      <h3>Payout requests</h3>
+      <div class="list" id="pay-pending"></div>
+    </div>
+    <div class="panel stack">
+      <div class="spread"><h3>Statement</h3><span class="note" id="bal-updated"></span></div>
+      <div class="list" id="ledger"></div>
+    </div>
+  </section>
+
+  <!-- ARTIST: Submit -->
+  <section class="view" id="v-submit" hidden>
+    <div><h2>Submit music</h2><p class="muted">Send a private link to your files (Dropbox, Google Drive, SoundCloud private, DISCO). Include the master WAV and stems if you have them.</p></div>
+    <form class="panel" id="sub-form" novalidate>
+      <div class="grid2">
+        <label class="f">Track or project title<input id="s-title" required maxlength="120"></label>
+        <label class="f">Artist credit<input id="s-credit" required maxlength="120" placeholder="e.g. Nova feat. Kid Rue"></label>
+      </div>
+      <div class="grid2">
+        <label class="f">Imprint<select id="s-imprint"></select></label>
+        <label class="f">Release type<select id="s-kind"><option>Single</option><option>EP</option><option>Album</option><option>Remix</option><option>Feature</option></select></label>
+      </div>
+      <div class="grid2">
+        <label class="f">Genre<input id="s-genre" maxlength="60" placeholder="e.g. Alt R&amp;B"></label>
+        <label class="f">Hoped-for release date <small>Optional</small><input id="s-date" type="date"></label>
+      </div>
+      <label class="f">Link to files<input id="s-link" type="url" required placeholder="https://"></label>
+      <label class="f">Notes for A&amp;R <small>Splits, producers, samples, anything we should know</small><textarea id="s-notes" maxlength="1500"></textarea></label>
+      <label class="check"><input type="checkbox" id="s-rights"> I own or control the rights to this recording, and every sample in it is cleared or listed above.</label>
+      <div class="row"><button class="btn" type="submit">Submit to the label</button></div>
+    </form>
+  </section>
+
+  <!-- ARTIST: Submissions -->
+  <section class="view" id="v-subs" hidden>
+    <div class="spread"><h2>My submissions</h2><a class="btn sm" href="#submit">New submission</a></div>
+    <div class="panel"><div class="list" id="subs"></div></div>
+  </section>
+
+  <!-- ARTIST: Profile -->
+  <section class="view" id="v-profile" hidden>
+    <div><h2>Profile</h2><p class="muted">Only you and the label can see this.</p></div>
+    <form class="panel" id="prof-form" novalidate>
+      <div class="grid2">
+        <label class="f">Artist name<input id="p-stage" required maxlength="80"></label>
+        <label class="f">Legal name <small>For contracts and tax forms</small><input id="p-legal" maxlength="120"></label>
+      </div>
+      <label class="f">Home imprint<select id="p-imprint"></select></label>
+      <div class="grid2">
+        <label class="f">Payout method<select id="p-method"><option value="">Choose…</option><option>PayPal</option><option>Cash App</option><option>Zelle</option><option>Venmo</option><option>Check by mail</option></select></label>
+        <label class="f">Payout handle <small>PayPal email, $cashtag, Zelle phone</small><input id="p-handle" maxlength="120"></label>
+      </div>
+      <p class="note">Never type bank account, card or Social Security numbers here. The label collects tax forms separately.</p>
+      <div class="row"><button class="btn" type="submit">Save profile</button></div>
+    </form>
+  </section>
+
+  <!-- LABEL DESK -->
+  <section class="view" id="v-desk" hidden>
+    <div class="spread"><h2>Label desk</h2><span class="note">Only you and your Editors see this.</span></div>
+    <div class="stats" id="desk-stats"></div>
+    <div class="panel stack" id="desk-empty" hidden>
+      <h3>No artists yet</h3>
+      <p>Share this page with each artist as a <b>Contributor</b> (Share → add their email → Contributor). Once they open it and save their profile, they show up here, and you can post royalties, answer payout requests and review their music.</p>
+      <p class="note">Want to see the artist side first? Switch to <b>Artist view</b> at the top, save a profile, and you'll appear here as a test artist.</p>
+    </div>
+    <div class="artists" id="desk-artists"></div>
+    <div class="stack" id="desk-detail" hidden>
+      <div class="panel stack">
+        <div class="spread"><h2 id="d-name"></h2><span class="money" id="d-bal"></span></div>
+        <p class="note" id="d-meta"></p>
+      </div>
+      <div class="panel stack" id="d-pay-wrap">
+        <h3>Payout requests</h3>
+        <div class="list" id="d-pay"></div>
+      </div>
+      <form class="panel" id="led-form" novalidate>
+        <h3>Post to statement</h3>
+        <div class="grid2">
+          <label class="f">Type<select id="l-type">
+            <option value="royalty">Streaming royalties (+)</option>
+            <option value="sync">Sync / licensing fee (+)</option>
+            <option value="advance">Advance (+)</option>
+            <option value="recoup">Recoupment (−)</option>
+            <option value="payout">Payout sent (−)</option>
+            <option value="adjust">Adjustment (±)</option>
+          </select></label>
+          <label class="f">Amount (USD)<input id="l-amount" type="number" step="0.01" inputmode="decimal" required></label>
+        </div>
+        <div class="grid2">
+          <label class="f">Description<input id="l-desc" maxlength="120" placeholder="e.g. Q3 2026 statement"></label>
+          <label class="f">Date<input id="l-date" type="date"></label>
+        </div>
+        <div class="row"><button class="btn" type="submit">Post entry</button></div>
+      </form>
+      <div class="panel stack">
+        <h3>Submissions</h3>
+        <div class="list" id="d-subs"></div>
+      </div>
+      <div class="panel stack">
+        <h3>Statement</h3>
+        <div class="list" id="d-ledger"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" hidden role="status"></div>
+
+<script>
+const IMPRINTS=[{code:"AHMG",name:"Ana Hill Music Group"},{code:"CKG",name:"Copyright Kids Group"},{code:"DSG",name:"Dead School Girls Recordings"}];
+const TYPES={royalty:{label:"Royalties",sign:1},sync:{label:"Sync fee",sign:1},advance:{label:"Advance",sign:1},recoup:{label:"Recoupment",sign:-1},payout:{label:"Payout",sign:-1},adjust:{label:"Adjustment",sign:0}};
+const STATUSES=[["received","Received"],["review","In review"],["approved","Approved"],["declined","Passed"],["released","Released"]];
+const COLS=["artists","balances","submissions","reviews","payouts"];
+
+const S={db:null,user:null,uid:null,admin:false,mode:"artist",loaded:false,profileFilled:false,busy:false,
+  me:{artists:null,balances:null,submissions:null,reviews:null,payouts:null},
+  desk:{artists:{},balances:{},submissions:{},reviews:{},payouts:{}},sel:null};
+
+const $=s=>document.querySelector(s);
+function h(tag,props,...kids){const el=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(v==null||v===false)continue;if(k==="class")el.className=v;else if(k==="text")el.textContent=v;else if(k.startsWith("on"))el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?"":v)}for(const c of kids.flat()){if(c==null||c===false)continue;el.append(c.nodeType?c:document.createTextNode(String(c)))}return el}
+const fmt=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n||0);
+const day=iso=>{if(!iso)return"";const d=new Date(iso.length===10?iso+"T12:00:00":iso);return isNaN(d)?"":d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})};
+const rid=(n=6)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
+const imprintName=c=>(IMPRINTS.find(i=>i.code===c)||{}).name||"";
+const safeUrl=u=>typeof u==="string"&&/^https:\/\//i.test(u)?u:null;
+let toastT;function toast(msg,err){const t=$("#toast");t.textContent=msg;t.className=err?"err":"";t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3600)}
+function errMsg(e){const c=e&&e.code;if(c==="invalid_argument")return"You don't have permission to save here. Ask the label to share this page with you as a Contributor.";if(c==="quota_exceeded")return"The portal's storage is full. Let the label know.";if(c==="resource_exhausted")return"Too many saves at once. Wait a moment and try again.";return"Couldn't save. Check your connection and try again."}
+async function save(fn,ok){if(S.busy)return false;S.busy=true;try{await fn();if(ok)toast(ok);return true}catch(e){toast(errMsg(e),true);return false}finally{S.busy=false}}
+
+/* ---------- money helpers ---------- */
+function summary(bal,pay){
+  const entries=(bal&&Array.isArray(bal.entries))?bal.entries:[];
+  const status=(bal&&bal.payoutStatus)||{};
+  const reqs=(pay&&Array.isArray(pay.requests))?pay.requests:[];
+  const total=entries.reduce((a,e)=>a+(Number(e.amount)||0),0);
+  const earned=entries.filter(e=>e.amount>0).reduce((a,e)=>a+e.amount,0);
+  const paid=-entries.filter(e=>e.type==="payout").reduce((a,e)=>a+e.amount,0);
+  const pending=reqs.filter(r=>!status[r.id]);
+  const pendingAmt=pending.reduce((a,r)=>a+(Number(r.amount)||0),0);
+  return{entries,status,reqs,total,earned,paid,pending,pendingAmt,available:Math.round((total-pendingAmt)*100)/100};
+}
+function ledgerItem(e,onRemove){
+  const amt=Number(e.amount)||0;
+  return h("div",{class:"item led"},
+    h("span",{class:"ttl",text:e.desc||(TYPES[e.type]||{}).label||"Entry"}),
+    h("span",{class:"money "+(amt>=0?"pos":"neg"),text:(amt>=0?"+":"−")+fmt(Math.abs(amt))}),
+    h("span",{class:"meta"},`${(TYPES[e.type]||{}).label||""} · ${day(e.date)}`,onRemove?h("span",null," · ",h("button",{class:"x",type:"button",onclick:onRemove,text:"Remove"})):null));
+}
+function statusPill(st){const s=STATUSES.find(x=>x[0]===st)||STATUSES[0];return h("span",{class:"pill "+s[0],text:s[1]})}
+
+/* ---------- routing ---------- */
+const ARTIST_TABS=[["balance","Balance"],["submit","Submit music"],["submissions","Submissions"],["profile","Profile"]];
+const VIEW_ID={balance:"v-balance",submit:"v-submit",submissions:"v-subs",profile:"v-profile",desk:"v-desk"};
+function route(){
+  if(!S.loaded&&!S.uid)return;
+  let v=location.hash.slice(1);
+  if(S.mode==="desk")v="desk";else if(!ARTIST_TABS.some(t=>t[0]===v))v="balance";
+  $("#gate").hidden=true;
+  for(const[k,id]of Object.entries(VIEW_ID))$("#"+id).hidden=k!==v;
+  const tabs=$("#tabs");tabs.replaceChildren();
+  if(S.mode==="artist")for(const[k,l]of ARTIST_TABS)tabs.append(h("a",{href:"#"+k,"aria-current":k===v?"page":null,text:l}));
+  else tabs.append(h("a",{href:"#desk","aria-current":"page",text:"Artists"}));
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- artist rendering ---------- */
+function renderArtist(){
+  const p=S.me.artists;
+  $("#onboard").hidden=!!(p&&p.stage);
+  const sm=summary(S.me.balances,S.me.payouts);
+  $("#bal-amt").textContent=fmt(sm.available);
+  const sub=$("#bal-sub");sub.replaceChildren(
+    h("span",null,"Balance ",h("b",{text:fmt(sm.total)})),
+    sm.pendingAmt?h("span",null,"Requested ",h("b",{text:fmt(sm.pendingAmt)})):null,
+    h("span",null,"Paid out to date ",h("b",{text:fmt(sm.paid)})));
+  $("#bal-updated").textContent=S.me.balances&&S.me.balances.updatedAt?"Updated "+day(S.me.balances.updatedAt):"";
+  $("#pay-open").disabled=sm.available<25;
+  $("#pay-to").value=p&&p.method?`${p.method}${p.handle?" · "+p.handle:""}`:"";
+  const led=$("#ledger");led.replaceChildren();
+  if(!sm.entries.length)led.append(h("p",{class:"empty",text:"Nothing posted yet. The label adds royalties and fees here after each statement period."}));
+  [...sm.entries].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(e=>led.append(ledgerItem(e)));
+  const pw=$("#pay-pending");pw.replaceChildren();
+  $("#pay-pending-wrap").hidden=!sm.reqs.length;
+  [...sm.reqs].reverse().slice(0,8).forEach(r=>{const st=sm.status[r.id];
+    pw.append(h("div",{class:"item led"},h("span",{class:"ttl",text:fmt(r.amount)+" to "+(r.to||"payout method")}),
+      h("span",{class:"pill "+(st?(st.status==="paid"?"approved":"declined"):"review"),text:st?(st.status==="paid"?"Paid":"Declined"):"Pending"}),
+      h("span",{class:"meta",text:"Requested "+day(r.at)+(st&&st.at?" · "+(st.status==="paid"?"paid ":"closed ")+day(st.at):"")})))});
+  const subs=$("#subs");subs.replaceChildren();
+  const items=(S.me.submissions&&S.me.submissions.items)||[];const rv=S.me.reviews||{};
+  if(!items.length)subs.append(h("p",{class:"empty"},"No submissions yet. ",h("a",{class:"lnk",href:"#submit",text:"Send your first track"}),"."));
+  [...items].reverse().forEach(s=>{const r=rv[s.id]||{};const url=safeUrl(s.link);
+    subs.append(h("div",{class:"item"},
+      h("div",{class:"spread"},h("span",{class:"ref",text:s.ref}),statusPill(r.status)),
+      h("div",{class:"ttl",text:s.title}),
+      h("div",{class:"note",text:[s.credit,s.kind,imprintName(s.imprint),"sent "+day(s.at)].filter(Boolean).join(" · ")}),
+      url?h("a",{class:"lnk",href:url,target:"_blank",rel:"noopener",text:"Open files"}):null,
+      r.note?h("div",{class:"labelnote"},h("b",null,"From the label: "),r.note):null))});
+  if(p&&!S.profileFilled){S.profileFilled=true;$("#p-stage").value=p.stage||"";$("#p-legal").value=p.legal||"";$("#p-imprint").value=p.imprint||"AHMG";$("#p-method").value=p.method||"";$("#p-handle").value=p.handle||"";
+    if(!$("#s-credit").value)$("#s-credit").value=p.stage||"";if(p.imprint)$("#s-imprint").value=p.imprint}
+}
+
+/* ---------- artist actions ---------- */
+$("#pay-open").onclick=()=>{$("#pay-form").hidden=false;const sm=summary(S.me.balances,S.me.payouts);$("#pay-amount").value=sm.available.toFixed(2);$("#pay-amount").focus()};
+$("#pay-cancel").onclick=()=>{$("#pay-form").hidden=true};
+$("#pay-form").addEventListener("submit",async ev=>{ev.preventDefault();
+  const sm=summary(S.me.balances,S.me.payouts);const amt=Math.round(parseFloat($("#pay-amount").value)*100)/100;
+  if(!S.me.artists||!S.me.artists.method){toast("Add a payout method in Profile first.",true);return}
+  if(!(amt>=25))return toast("Minimum payout is $25.",true);
+  if(amt>sm.available)return toast("That's more than your available balance of "+fmt(sm.available)+".",true);
+  const p=S.me.artists;const reqs=[...sm.reqs,{id:rid(8),amount:amt,to:`${p.method}${p.handle?" · "+p.handle:""}`,note:$("#pay-note").value.trim(),at:new Date().toISOString()}];
+  if(await save(()=>S.db.doc("payouts/"+S.uid).set({requests:reqs}),"Payout request sent")){$("#pay-form").hidden=true;$("#pay-note").value=""}
+});
+$("#sub-form").addEventListener("submit",async ev=>{ev.preventDefault();
+  const title=$("#s-title").value.trim(),credit=$("#s-credit").value.trim(),link=$("#s-link").value.trim();
+  if(!title||!credit)return toast("Add a title and an artist credit.",true);
+  if(!safeUrl(link))return toast("Paste a link that starts with https://",true);
+  if(!$("#s-rights").checked)return toast("Confirm you control the rights before submitting.",true);
+  const imp=$("#s-imprint").value;const item={id:rid(10),ref:imp+"-"+rid(5),title,credit,imprint:imp,kind:$("#s-kind").value,genre:$("#s-genre").value.trim(),link,wantDate:$("#s-date").value||"",notes:$("#s-notes").value.trim(),at:new Date().toISOString()};
+  const items=[...((S.me.submissions&&S.me.submissions.items)||[]),item];
+  if(await save(()=>S.db.doc("submissions/"+S.uid).set({items}),"Submitted · "+item.ref)){
+    ["#s-title","#s-genre","#s-link","#s-notes","#s-date"].forEach(s=>$(s).value="");$("#s-rights").checked=false;location.hash="#submissions"}
+});
+$("#prof-form").addEventListener("submit",async ev=>{ev.preventDefault();
+  const stage=$("#p-stage").value.trim();if(!stage)return toast("Add your artist name.",true);
+  const handle=$("#p-handle").value.trim();
+  if(/\d{8,}/.test(handle.replace(/[\s-]/g,""))&&$("#p-method").value!=="Zelle")return toast("That looks like an account number. Use an email or handle instead.",true);
+  const data={stage,legal:$("#p-legal").value.trim(),imprint:$("#p-imprint").value,method:$("#p-method").value,handle,updatedAt:new Date().toISOString()};
+  await save(()=>S.db.doc("artists/"+S.uid).set(data),"Profile saved");
+});
+
+/* ---------- label desk ---------- */
+let deskDirty=false;
+async function renderDesk(){
+  const d=S.desk;
+  const ids=[...new Set(COLS.flatMap(c=>Object.keys(d[c])))];
+  const ps=ids.length&&S.user?await S.user.profiles(ids):{};
+  const nameOf=id=>(d.artists[id]&&d.artists[id].stage)||(ps[id]&&ps[id].name)||"Unnamed artist";
+  let owed=0,toReview=0,openPay=0;
+  const rows=ids.map(id=>{const sm=summary(d.balances[id],d.payouts[id]);const items=(d.submissions[id]&&d.submissions[id].items)||[];const rv=d.reviews[id]||{};
+    const nRev=items.filter(s=>!rv[s.id]||["received","review"].includes(rv[s.id].status)).length;
+    owed+=sm.total;toReview+=nRev;openPay+=sm.pending.length;return{id,sm,nRev,name:nameOf(id)}}).sort((a,b)=>a.name.localeCompare(b.name));
+  const st=$("#desk-stats");st.replaceChildren(
+    ...[[ids.length,"Artists"],[fmt(owed),"Owed to artists"],[toReview,"Awaiting review"],[openPay,"Payout requests"]].map(([v,l])=>h("div",{class:"stat"},h("b",{text:v}),h("span",{text:l}))));
+  $("#desk-empty").hidden=ids.length>0;
+  const list=$("#desk-artists");list.replaceChildren();
+  rows.forEach(r=>{const p=d.artists[r.id];list.append(h("button",{class:"acard",type:"button","aria-pressed":S.sel===r.id?"true":"false",onclick:()=>{S.sel=S.sel===r.id?null:r.id;resetLedForm();renderDesk()}},
+    h("img",{src:(ps[r.id]&&ps[r.id].avatarUrl)||"",alt:""}),
+    h("div",{style:"min-width:0"},h("div",{class:"nm",text:r.name}),h("div",{class:"chips"},
+      p&&p.imprint?h("span",{class:"pill",text:p.imprint}):null,
+      r.nRev?h("span",{class:"pill review",text:r.nRev+" to review"}):null,
+      r.sm.pending.length?h("span",{class:"pill released",text:"Payout requested"}):null)),
+    h("span",{class:"money",text:fmt(r.sm.total)})))});
+  const det=$("#desk-detail");
+  if(!S.sel||!ids.includes(S.sel)){det.hidden=true;return}
+  det.hidden=false;const id=S.sel,p=d.artists[id]||{},sm=summary(d.balances[id],d.payouts[id]);
+  $("#d-name").textContent=nameOf(id);$("#d-bal").textContent=fmt(sm.total);
+  $("#d-meta").textContent=[p.legal&&"Legal name: "+p.legal,imprintName(p.imprint),p.method&&"Pays via "+p.method+(p.handle?" ("+p.handle+")":"")].filter(Boolean).join(" · ")||"This artist hasn't filled in a profile yet.";
+  const dp=$("#d-pay");dp.replaceChildren();$("#d-pay-wrap").hidden=!sm.pending.length;
+  sm.pending.forEach(r=>dp.append(h("div",{class:"item"},h("div",{class:"spread"},h("span",{class:"ttl",text:fmt(r.amount)+" to "+(r.to||"")}),h("span",{class:"note",text:day(r.at)})),
+    r.note?h("div",{class:"note",text:"“"+r.note+"”"}):null,
+    h("div",{class:"row"},h("button",{class:"btn sm",type:"button",onclick:()=>closePayout(id,r,"paid"),text:"Mark as paid"}),h("button",{class:"btn sm ghost",type:"button",onclick:()=>closePayout(id,r,"declined"),text:"Decline"})))));
+  const ds=$("#d-subs");
+  if(ds.contains(document.activeElement)){deskDirty=true}else{deskDirty=false;ds.replaceChildren();
+    const items=(d.submissions[id]&&d.submissions[id].items)||[];const rv=d.reviews[id]||{};
+    if(!items.length)ds.append(h("p",{class:"empty",text:"No submissions from this artist yet."}));
+    [...items].reverse().forEach(s=>{const r=rv[s.id]||{};const url=safeUrl(s.link);
+      const sel=h("select",{id:"rs-"+s.id,"aria-label":"Status"},STATUSES.map(([k,l])=>h("option",{value:k,selected:(r.status||"received")===k,text:l})));
+      const note=h("input",{id:"rn-"+s.id,"aria-label":"Note to artist",placeholder:"Note to the artist (they'll see this)",maxlength:"400"});note.value=r.note||"";
+      ds.append(h("div",{class:"item"},h("div",{class:"spread"},h("span",{class:"ref",text:s.ref}),statusPill(r.status)),
+        h("div",{class:"ttl",text:s.title}),
+        h("div",{class:"note",text:[s.credit,s.kind,s.genre,imprintName(s.imprint),s.wantDate&&"wants "+day(s.wantDate),"sent "+day(s.at)].filter(Boolean).join(" · ")}),
+        url?h("a",{class:"lnk",href:url,target:"_blank",rel:"noopener",text:"Open files"}):null,
+        s.notes?h("div",{class:"labelnote",text:s.notes}):null,
+        h("div",{class:"revrow"},sel,note,h("button",{class:"btn sm",type:"button",onclick:()=>saveReview(id,s.id,sel.value,note.value.trim()),text:"Save"}))))})}
+  const dl=$("#d-ledger");dl.replaceChildren();
+  if(!sm.entries.length)dl.append(h("p",{class:"empty",text:"No entries yet. Post royalties above."}));
+  [...sm.entries].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(e=>dl.append(ledgerItem(e,()=>removeEntry(id,e.id))));
+}
+document.addEventListener("focusout",()=>setTimeout(()=>{if(deskDirty&&!$("#d-subs").contains(document.activeElement))renderDesk()},0));
+function resetLedForm(){$("#l-amount").value="";$("#l-desc").value="";$("#l-date").value=new Date().toISOString().slice(0,10)}
+function balDoc(id){const b=S.desk.balances[id]||{};return{entries:Array.isArray(b.entries)?[...b.entries]:[],payoutStatus:{...(b.payoutStatus||{})}}}
+$("#led-form").addEventListener("submit",async ev=>{ev.preventDefault();if(!S.sel)return;
+  const type=$("#l-type").value;let amt=Math.round(parseFloat($("#l-amount").value)*100)/100;
+  if(!amt)return toast("Enter an amount.",true);
+  const sign=TYPES[type].sign;if(sign)amt=sign*Math.abs(amt);
+  const b=balDoc(S.sel);b.entries.push({id:rid(8),type,amount:amt,desc:$("#l-desc").value.trim()||TYPES[type].label,date:$("#l-date").value||new Date().toISOString().slice(0,10)});
+  if(await save(()=>S.db.doc("balances/"+S.sel).set({...b,currency:"USD",updatedAt:new Date().toISOString()}),"Posted "+fmt(amt)))resetLedForm();
+});
+async function removeEntry(id,eid){const b=balDoc(id);b.entries=b.entries.filter(e=>e.id!==eid);await save(()=>S.db.doc("balances/"+id).set({...b,currency:"USD",updatedAt:new Date().toISOString()}),"Entry removed")}
+async function closePayout(id,r,status){const b=balDoc(id);const now=new Date().toISOString();b.payoutStatus[r.id]={status,at:now};
+  if(status==="paid")b.entries.push({id:rid(8),type:"payout",amount:-Math.abs(r.amount),desc:"Payout · "+(r.to||""),date:now.slice(0,10)});
+  await save(()=>S.db.doc("balances/"+id).set({...b,currency:"USD",updatedAt:now}),status==="paid"?"Marked paid":"Request declined")}
+async function saveReview(id,sid,status,note){const rv={...(S.desk.reviews[id]||{})};rv[sid]={status,note,at:new Date().toISOString()};
+  deskDirty=false;await save(()=>S.db.doc("reviews/"+id).set(rv),"Saved")}
+
+/* ---------- boot ---------- */
+function fillImprints(){for(const sel of["#s-imprint","#p-imprint"]){$(sel).replaceChildren(...IMPRINTS.map(i=>h("option",{value:i.code,text:i.name})))}}
+function gate(msg){$("#gate").hidden=false;$("#gate-msg").textContent=msg;for(const id of Object.values(VIEW_ID))$("#"+id).hidden=true}
+function setMode(m){S.mode=m;const b=$("#mode-btn");b.textContent=m==="desk"?"Artist view":"Label desk";if(m==="desk")location.hash="#desk";else if(location.hash==="#desk")location.hash="#balance";route();if(m==="desk")renderDesk()}
+$("#mode-btn").onclick=()=>setMode(S.mode==="desk"?"artist":"desk");
+
+(async function boot(){
+  fillImprints();resetLedForm();
+  if(!window.claude||!window.claude.use){gate("Open this portal from its claude.ai link to sign in.");return}
+  const[db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+  if(!db||!user){gate("Sign in to claude.ai with the account the label invited, then reopen this link.");return}
+  S.db=db;S.user=user;
+  const me=await user.me();S.uid=me.id;S.admin=me.canEdit;
+  if(!S.uid){gate("We couldn't confirm who you are. Sign in with the account the label invited, then reopen this link.");return}
+  const av=$("#me-avatar");av.src=me.avatarUrl;av.hidden=false;
+  const timer=setTimeout(()=>{if(!S.loaded)toast("Can't reach the label's records yet. Check your connection.",true)},10000);
+  const onErr=e=>{clearTimeout(timer);if(e&&e.code!=="revoked")toast("Lost connection to the label's records. Reload the page.",true)};
+  COLS.forEach(c=>db.doc(c+"/"+S.uid).onSnapshot(snap=>{S.me[c]=snap.exists?snap.data():null;if(!snap.metadata.fromCache){S.loaded=true;clearTimeout(timer)}renderArtist()},onErr));
+  if(S.admin){
+    $("#mode-btn").hidden=false;
+    COLS.forEach(c=>db.collection(c).onSnapshot(snap=>{S.desk[c]=Object.fromEntries(snap.docs.map(x=>[x.id,x.data()]));if(S.mode==="desk")renderDesk()},onErr));
+    setMode(location.hash==="#desk"||!location.hash?"desk":"artist");
+  }else{S.mode="artist";route()}
+  renderArtist();
+})();
+</script>

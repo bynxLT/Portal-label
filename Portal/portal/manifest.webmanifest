@@ -1,0 +1,13 @@
+{
+  "name": "Ana Hill Artist Portal",
+  "short_name": "Ana Hill",
+  "description": "Submit music and check your balance with Ana Hill Music Group.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F6F4",
+  "theme_color": "#2A44D4",
+  "icons": [
+    { "src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/app-icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

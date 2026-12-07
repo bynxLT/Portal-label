@@ -1,0 +1,10 @@
+// Cloudflare settings for the artist portal.
+// Cloudflare runs `wrangler deploy` from the top of the repo, so this file lives here
+// and points at the folder that holds index.html. It's a plain website: no server code.
+{
+  "name": "portal-label",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./Portal/portal"
+  }
+}

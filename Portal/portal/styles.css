@@ -26,6 +26,8 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1p
 .logo img{height:34px;width:auto;display:block}
 .on-dark{display:none!important}
 @media (prefers-color-scheme: dark){.on-light{display:none!important}.on-dark{display:block!important}}
+.acct{display:flex;align-items:center;gap:10px;min-width:0}
+.acct .btn{flex:none}
 .who{font-size:.82rem;color:var(--muted);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav.tabs a{font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none;padding:10px 12px;border-bottom:2px solid transparent;white-space:nowrap}

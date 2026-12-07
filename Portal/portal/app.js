@@ -140,6 +140,11 @@ sb.auth.onAuthStateChange((event) => {
   else if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') { if (event === 'SIGNED_OUT') me = null; render(); }
 });
 async function signOut() { await sb.auth.signOut(); me = null; location.hash = ''; render(); }
+$('#logout').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try { await signOut(); toast('Logged out'); } finally { btn.disabled = false; }
+});
 
 /* ---------- signed out ---------- */
 function viewAuth(mode) {

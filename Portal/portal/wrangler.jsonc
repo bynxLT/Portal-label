@@ -1,9 +1,0 @@
-// Cloudflare settings: this is a plain website (no server code).
-// "directory" is the folder that holds index.html, relative to this file.
-{
-  "name": "portal-label",
-  "compatibility_date": "2026-11-01",
-  "assets": {
-    "directory": "./"
-  }
-}

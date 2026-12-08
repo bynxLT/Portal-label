@@ -12,7 +12,7 @@ social features from the old portal are not part of this version.
 ## Install (about 15 minutes)
 
 1. **Back up first.** In Netlify, note your current deploy (Deploys tab) so you can roll back if needed.
-2. **Update the database.** Supabase > SQL Editor > New query. Paste all of `supabase/portal-1.0.sql` and click **Run**.
+2. **Update the database.** Supabase > SQL Editor > New query. Paste all of `supabase/portal-1.0.sql` and click **Run**. Then do the same with `supabase/portal-1.1.sql` (it adds the Compilation release type and the extra release details the release maker saves).
    - It only adds things: payout fields, a statement table, a payout-requests table and a few functions.
    - Anyone's old single "earnings" number becomes an **Opening balance** line on their statement.
    - It also replaces the rules for *editing* profiles so only you (the admin) can change an artist's status. Artists edit their own name and payout details through the portal.
